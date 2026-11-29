@@ -1,7 +1,7 @@
 [project]
 name = "projeto-final-git"
 version = "0.1.0"
-description = "Add your description here"
+description = "Mapa Web Interativo - Sobral CE"
 readme = "README.md"
 authors = [
     { name = "Samyle Sousa"}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor em Sobral: mapa da temperatura da superfície</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="painel" aria-label="Controles do mapa">
+  <button id="recolher" aria-label="Abrir ou fechar o painel" aria-expanded="true">–</button>
+  <h1>Calor em Sobral</h1>
+  <p class="sub">Temperatura da superfície, mês a mês</p>
+  <div class="corpo">
+    <div class="seg" id="modos" role="group" aria-label="O que mostrar no mapa">
+      <button data-modo="temp" aria-pressed="true">Temperatura</button>
+      <button data-modo="dif" aria-pressed="false">Ilha de calor</button>
+      <button data-modo="rec" aria-pressed="false">Calor fixo</button>
+    </div>
+    <p id="nota-modo"></p>
+
+    <div class="grupo">
+      <h2>Camadas</h2>
+      <label class="opcao"><input type="checkbox" id="c-escolas" checked> 🏫 Escolas</label>
+      <label class="opcao"><input type="checkbox" id="c-saude" checked> 🏥 Hospitais e postos de saúde</label>
+      <label class="opcao"><input type="checkbox" id="c-parques" checked> 🌳 Parques e praças</label>
+      <label class="opcao"><input type="checkbox" id="c-bairros" checked> Limites dos bairros</label>
+      <label class="opcao"><input type="checkbox" id="c-sat"> Fundo de satélite</label>
+    </div>
+
+    <div class="grupo" id="g-expostos">
+      <h2>Escolas e unidades de saúde mais expostas</h2>
+      <p class="aviso" style="margin:0 0 6px">Em áreas que ficam entre as mais quentes da cidade em mais meses do ano. Toque para ver no mapa.</p>
+      <ul id="lista"></ul>
+    </div>
+
+    <div class="grupo">
+      <p class="aviso" style="margin:0">Temperatura da <b>superfície</b> (chão, telhados, vegetação), medida por satélite de manhã. Não é a temperatura do ar. <button class="link" id="abrir-intro">Sobre os dados</button></p>
+    </div>
+  </div>
+</aside>
+
+<div id="barra">
+  <div class="topo-barra">
+    <span id="mes-nome"></span>
+    <span id="mes-info"></span>
+  </div>
+  <input type="range" id="mes" min="0" max="12" step="1" value="0" aria-label="Mês">
+  <div class="ticks" aria-hidden="true"><span>Ano</span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+  <div id="grad"></div>
+  <div class="leg"><span id="leg-min"></span><span id="leg-meio"></span><span id="leg-max"></span></div>
+</div>
+
+<div id="intro">
+  <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="intro-titulo">
+    <h1 id="intro-titulo">Onde Sobral esquenta mais?</h1>
+    <p class="gancho" id="gancho">Carregando os dados…</p>
+    <ul id="intro-itens"></ul>
+    <button class="entrar" id="entrar">Explorar o mapa</button>
+    <p class="rodape">Dados: satélites Landsat 8 e 9 (USGS/NASA), mediana de <span id="periodo">2015 a 2025</span>, quadradinhos de 200 m. Locais: OpenStreetMap. A temperatura é a da superfície, medida de manhã; não é a temperatura do ar. Em meses de chuva há menos imagens sem nuvem, então o valor é menos seguro.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>

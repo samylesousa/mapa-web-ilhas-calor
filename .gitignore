@@ -13,3 +13,4 @@ cache
 
 # Keys
 .env
+config.js
