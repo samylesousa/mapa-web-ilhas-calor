@@ -13,7 +13,8 @@ Todo o projeto foi realizado com os dados abertos do satélite **Landsat** e do 
 Mapa publicado: [Mapa]
 
 Captura do mapa - Apresentando as temperaturas durante os 12 meses do ano
-[Mapa demonstração](mapa/src/mapa.gif)
+
+<img src="mapa/src/mapa.gif" width="600">
 
 ### Funcionalidades do mapa
 
